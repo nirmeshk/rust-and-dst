@@ -1,0 +1,6 @@
+[package]
+name = "mini-fdb"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
