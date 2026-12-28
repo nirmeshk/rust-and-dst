@@ -22,7 +22,7 @@ Every phase from Milestone 2 onward grows one unified Cargo workspace (`lab/`): 
 
 ### Guides & Design Docs
 - [01 — Rust impl, Traits, and OOP Guide](./docs/01-rust-impl-traits-and-oop-guide.md) *(core `struct`/`enum`/`impl`/`trait`, DI, `dyn`, `Arc`, `Send`/`Sync`)*
-- `docs/02-mini-fdb-async-di-errors-and-perf.md` *(next)*
+- [02 — Mini-FDB: Async DI, Error Taxonomy & OCC Basics](./docs/02-mini-fdb-async-di-errors-and-perf.md) *(Milestone 1 reference sheet)*
 - `docs/03-testing-with-shuttle-turmoil-and-hydro.md` *(planned)*
 - `docs/04-tigerbeetle-fdb-dst-playbook-and-code-standard.md` *(planned)*
 
