@@ -1,0 +1,23 @@
+[book]
+title = "Rust & Deterministic Simulation Testing (DST)"
+authors = ["Nirmesh Khandelwal"]
+language = "en"
+src = "docs"
+
+[build]
+build-dir = "book"
+
+[rust]
+edition = "2024"
+
+[output.html]
+default-theme = "navy"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/nirmeshk/rust-and-dst"
+
+[output.html.playground]
+editable = true
+copyable = true
+copy-js = true
+line-numbers = true
+runnable = true

@@ -67,7 +67,7 @@ In production Rust, **don't flatten everything into `anyhow::Error` or `String`*
 
 ## 4. Your Milestone 1 Katas (`lab/crates/mini-fdb/`)
 
-Run `cd ~/workspace/rust-and-dst/lab && cargo test`—you'll see 7 failing tests waiting for your implementation across 4 focused files:
+Run `cargo test` from the repo root—you'll see 7 failing tests waiting for your implementation across 4 focused files:
 
 1. **Kata 1 (`src/resolver.rs`):** Implement `InMemoryResolver::resolve` (OCC conflict check + bounded history window).
 2. **Kata 2 (`src/storage.rs`):** Implement `InMemoryStorage::get` & `apply` (MVCC snapshot lookup at `<= read_version` using `BTreeMap::range`).

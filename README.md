@@ -20,6 +20,24 @@ Every phase from Milestone 2 onward grows one unified Cargo workspace (`lab/`): 
 
 ## Index
 
+### Reading & Running Locally (`mdBook` + Cargo)
+- **Interactive Book (`mdBook`):** All chapters in `docs/` are rendered by [mdBook](https://rust-lang.github.io/mdBook/) ([book.toml](./book.toml), [docs/SUMMARY.md](./docs/SUMMARY.md)) with an inline browser editor (`editable = true`) backed by the Rust Playground (`play.rust-lang.org`).
+  - Serve locally with live reload:
+    ```zsh
+    mdbook serve -n 127.0.0.1 -p 3000 --open
+    ```
+  - Only edit Markdown files under `docs/` (and register new pages in `docs/SUMMARY.md`); `book/` is generated build output and gitignored.
+  - Tag any code fence `rust,editable` to make it editable and runnable in the browser, or `rust,ignore` for static snippets.
+- **Local Cargo Lab (`lab/`):** This repo is a standalone Rust workspace—run standard Cargo commands straight from the repo root:
+  ```zsh
+  cargo check --workspace --tests   # verify everything compiles
+  cargo test                        # run the Mini-FDB kata tests (fail on todo!() until implemented)
+  ```
+
+### Official Rust Book Prerequisites
+- [The Rust Book — Ch. 16: Fearless Concurrency](https://doc.rust-lang.org/book/ch16-00-concurrency.html) (`Mutex`, `Arc`, `Send`/`Sync`, channels)
+- [The Rust Book — Ch. 17: Async and Await](https://doc.rust-lang.org/book/ch17-00-async-await.html) (`Future`, `async`/`await`, async traits)
+
 ### Guides & Design Docs
 - [01 — Rust impl, Traits, and OOP Guide](./docs/01-rust-impl-traits-and-oop-guide.md) *(core `struct`/`enum`/`impl`/`trait`, DI, `dyn`, `Arc`, `Send`/`Sync`)*
 - [02 — Mini-FDB: Async DI, Error Taxonomy & OCC Basics](./docs/02-mini-fdb-async-di-errors-and-perf.md) *(Milestone 1 reference sheet)*
@@ -28,10 +46,11 @@ Every phase from Milestone 2 onward grows one unified Cargo workspace (`lab/`): 
 - [05 — Shared state vs. message passing](./docs/05-shared-state-vs-message-passing.md)
 - [06 — Stackful vs. stackless coroutines](./docs/06-stackful-vs-stackless.md)
 
-### Code & Retention
+### Exercises, Code & Retention
+- [Interactive Browser Exercises](./docs/exercises-interactive.md) — `rust,editable` Playground drills (MVCC, OCC, `Arc<Mutex>`, stackless `Poll`)
+- [Socratic Warm-Up 01](./exercises/01-socratic-warmup.md) — Jane Street–style predict-before-coding prompts
 - [lab/](./lab/) — Cargo workspace (`crates/mini-fdb`)
 - [journal.md](./journal.md) — Aha & Bug Log (real compiler errors, borrow-checker fights, and DST seeds hit along the way)
-- `exercises/` — Jane Street–style Socratic prompts, bug hunts, and invariant drills
 
 ---
 
