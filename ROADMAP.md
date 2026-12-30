@@ -1,0 +1,74 @@
+# Roadmap & Internal Tracking
+
+Internal build plan, architectural notes, and testing gates for the **Rust & Deterministic Simulation Testing (DST)** track.
+
+---
+
+## Project Backbone: Mini-FDB (OCC Transaction Engine + Ledger Workload)
+
+Every phase grows one unified Cargo workspace (`lab/`): a **FoundationDB-inspired general-purpose Optimistic Concurrency Control (OCC) transactional KV engine** (`begin` / `get` / `set` / `commit`), driven and verified by a **Double-Entry Ledger workload** on top.
+
+### Core Architectural Roles (All Injected via DI Traits)
+- **`Sequencer`:** Hands out monotonic `read_version` and `commit_version` timestamps.
+- **`Resolver` (OCC):** Detects read/write conflicts against recently committed versions—returns a retryable `Conflict` or approves the commit.
+- **`TransactionLog` (`TLog` / WAL):** Durably appends committed mutation batches (backed in Phase 4 by an injected `BlockStorage` trait: `tokio::fs` in prod, fault-injecting `SimDisk` in DST).
+- **`StorageServer` (MVCC):** Applies committed TLog batches into versioned storage and serves snapshot reads at `read_version`.
+- **`Clock` & `Rng`:** Injected time and deterministic PRNG—zero ambient `SystemTime::now()` or `thread_rng()` in core logic.
+- **Ledger Client Workload (Test & Oracle Driver):** Runs concurrent idempotent transfers (`A -> B`) as transactions on top of Mini-FDB, enforcing unforgiving invariants: **conservation of money (`sum(balances) == constant`)**, **no write skew / lost updates**, **exact-once idempotency**, and **strict serializability**.
+
+---
+
+## Working Protocol
+1. **Docs stay short; code comes first.** Docs are tight reference sheets—every concept is followed immediately by a coding milestone in `lab/` with `todo!()` stubs and failing tests implemented by hand.
+2. **Predict before you run (Jane Street style).** Commit to a 1–2 sentence prediction before seeing the answer or running a tricky test.
+3. **Code review, not auto-rewrites.** Fight `rustc` and the borrow checker first; review ownership, allocations, error types, and edge cases afterward.
+4. **Intentional bug hunts.** Break working components with realistic concurrency/partition/crash bugs and write the Shuttle/Turmoil/DST seed that catches them.
+5. **Log real mistakes in [journal.md](./journal.md).** Record 3–5 bullet takeaways after each milestone.
+
+---
+
+## Master To-Do Plan
+
+### Phase 1: Core Rust Type System & Architectural Patterns
+- [x] `impl` blocks, inherent methods vs. associated functions, `Self` vs. `self`
+- [x] Stack vs. heap, `Box`, `Rc`, `Arc`
+- [x] Composition, closed sets (`enum` + `match`), open sets (`Vec<Box<dyn Trait>>`)
+- [x] Static DI (`<R: Trait>`) vs. Dynamic DI (`Arc<dyn Trait + Send + Sync>`), plus `Send` & `Sync`
+- [x] Local Rust toolchain (`rustup` / `cargo`), standalone root Cargo workspace, `mdBook` editable setup, and runnable `tutorials` examples
+- [x] Deep-dive guides on shared state vs. message passing (`05`) and stackful vs. stackless coroutines (`06`)
+- [ ] Optional follow-ups: default trait methods, orphan rule / newtype pattern, stdlib trait cheatsheet (`Debug`, `Display`, `Eq`/`Hash`, `From`/`Into`, `Drop`)
+
+### Phase 2: Mini-FDB — Production Async I/O, DI, Error Handling & Performance
+- [x] Scaffold Milestone 1 katas (`resolver.rs`, `storage.rs`, `client.rs`, `ledger.rs`) + 7 integration tests (`tests/milestone1.rs`)
+- [ ] **Complete Milestone 1 katas:** Snapshot reads (`read_version`), buffered writes (`read_set` / `write_set`), OCC conflict resolution, idempotent `run_txn` retry loop, and `CommitResultUnknown` recovery
+- [ ] **Production error taxonomy (`thiserror`):**
+  - *Retryable:* `Conflict`, `TransactionTooOld`, `Transient`
+  - *Ambiguous:* `CommitResultUnknown` (forces idempotent transaction design)
+  - *Permanent domain errors:* `InsufficientFunds`, `TransactionTooLarge`, `InvalidTransfer`
+  - *Fatal invariant violations:* TigerStyle panics
+  - Cancellation safety in `tokio::select!` and graceful shutdown
+- [ ] **Performance engineering & benchmarking:**
+  - `criterion` microbenchmarks (static vs. `dyn`, `bytes::Bytes` zero-copy, MVCC lookup, Resolver conflict check)
+  - Ledger contention load harness (`p50`/`p99`/`p99.9` HDR histograms): coarse `RwLock` vs. sharded locks vs. batched Commit Proxy / single-threaded Resolver + group commit
+  - Allocation profiling (`dhat` / `iai-callgrind`)
+- [ ] **Socratic Exercise Set 2:** `CommitResultUnknown` idempotency, lock-across-`.await` deadlocks, write-skew proofs, allocation hot-path hunts
+
+### Phase 3: Concurrency & Distributed Simulation Testing (Shuttle, Turmoil & Hydro)
+- [ ] **Shuttle (AWS Labs):** `cfg(shuttle)` concurrency shim; PCT & random interleavings on concurrent `tx.commit()` and overlapping Ledger transfers (`A -> B` racing `B -> A`)
+- [ ] **Turmoil (Tokio):** Separate Mini-FDB roles onto simulated hosts (`Client`, `CommitProxy`, `Resolver`, `TLog`, `StorageServer`); asymmetric partitions, delays, drops, crash/restart, and `CommitResultUnknown` recovery
+- [ ] **Hydro (UC Berkeley):** Express `Client -> Proxy -> Resolver -> TLog -> StorageServer` with location-typed streams (`Process`, `Cluster`, `Tick`) and run `hydro_lang` deterministic simulation (reordering, drops, batching, node failures)
+- [ ] **Socratic Exercise Set 3:** Predict the exact interleaving or partition violating safety *before* running Shuttle/Turmoil
+
+### Phase 4: TigerBeetle & FoundationDB DST Playbook + Code Standard Checklist
+- [ ] **Zero ambient non-determinism (Sans-I/O):** Ban direct `SystemTime::now()`, `Instant::now()`, `thread_rng()`, raw sockets/files, and randomized `HashMap` (`RandomState`) inside core state machines
+- [ ] **Storage & disk fault injection (`BlockStorage` / `SimDisk`):** Un-fsynced write loss on crash, torn/partial sector writes, misdirected reads/writes, bit flips (CRC32 checksums), slow/grey-failing disks
+- [ ] **`BUGGIFY` (FDB) & Swarm Testing:** Deterministic rare-path fault triggers + per-seed random fault subsets
+- [ ] **TigerStyle engineering:** Paired precondition/postcondition assertions (crash on invariant bugs, return `Err` on operational faults) + explicit upper bounds on every queue, batch, history window, and retry loop
+- [ ] **VOPR-style global oracles:** Reference model checking conservation of money, exact-once idempotency, and strict serializability on every tick, reproducible from a single 64-bit seed
+
+#### Code Standard & Test Gate Checklist (Refined in Doc 4)
+- [ ] Core state machines (`Resolver`, MVCC, WAL) are Sans-I/O and 100% deterministic
+- [ ] Every queue, transaction payload, Resolver window, retry loop, and buffer has an explicit upper bound and backpressure policy
+- [ ] Clear split between invariant assertions (panic) and operational/txn errors (typed `Result`)
+- [ ] Paired precondition/postcondition invariants + global Ledger/serializability oracle in simulation
+- [ ] Seed-reproducible suites pass across unit tests, `shuttle`, `turmoil`, `SimDisk` + `BUGGIFY` swarm seeds, and `criterion` perf baselines
