@@ -30,8 +30,14 @@ Every phase from Milestone 2 onward grows one unified Cargo workspace (`lab/`): 
   - Tag any code fence `rust,editable` to make it editable and runnable in the browser, or `rust,ignore` for static snippets.
 - **Local Cargo Lab (`lab/`):** This repo is a standalone Rust workspace—run standard Cargo commands straight from the repo root:
   ```zsh
-  cargo check --workspace --tests   # verify everything compiles
-  cargo test                        # run the Mini-FDB kata tests (fail on todo!() until implemented)
+  cargo check --workspace --all-targets   # verify all crates, examples, and tests compile
+  cargo test -p mini-fdb                  # run the Mini-FDB kata tests (fail on todo!() until implemented)
+
+  # Run standalone tutorial examples directly from docs 01, 05, and 06:
+  cargo run --example 01_event_sink
+  cargo run --example 05_histogram
+  cargo run --example 05_tokio_actor
+  cargo run --example 06_stackless_chain
   ```
 
 ### Official Rust Book Prerequisites

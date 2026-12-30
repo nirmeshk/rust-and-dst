@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "lab/crates/mini-fdb",
+    "lab/crates/tutorials",
 ]
 
 [workspace.package]
