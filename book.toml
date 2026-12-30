@@ -1,5 +1,5 @@
 [book]
-title = "Rust & Deterministic Simulation Testing (DST)"
+title = "Building & Verifying Fault-Tolerant Systems in Rust"
 authors = ["Nirmesh Khandelwal"]
 language = "en"
 src = "docs"

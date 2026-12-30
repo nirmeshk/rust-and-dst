@@ -1,4 +1,6 @@
-# Rust & Deterministic Simulation Testing (DST)
+# Building & Verifying Fault-Tolerant Systems in Rust
+
+*Code-level async concurrency, performance, and deterministic testing (Shuttle, Turmoil, Hydro, FoundationDB & TigerBeetle techniques).*
 
 Experienced engineers picking up Rust often hit a gap: introductory books teach syntax on small CLI tools, while distributed-systems articles discuss **FoundationDB simulation**, **TigerStyle**, **Shuttle**, **Turmoil**, and **Hydro** at a high level without showing how the code is actually structured, benchmarked, and tested.
 

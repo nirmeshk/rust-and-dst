@@ -1,6 +1,6 @@
-# Rust & Deterministic Simulation Testing (DST)
+# Building & Verifying Fault-Tolerant Systems in Rust
 
-Welcome to the interactive reference book for the **Rust & DST (`mini-fdb`)** repository.
+Welcome to the interactive reference book for the **Mini-FDB** Rust & verification repository.
 
 ## Why This Book Exists
 

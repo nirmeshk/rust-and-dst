@@ -1,6 +1,6 @@
 # Roadmap & Internal Tracking
 
-Internal build plan, architectural notes, and testing gates for the **Rust & Deterministic Simulation Testing (DST)** track.
+Internal build plan, architectural notes, and testing gates for **Building & Verifying Fault-Tolerant Systems in Rust**.
 
 ---
 
