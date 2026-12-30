@@ -4,7 +4,7 @@ Welcome to the interactive reference book for the **Mini-FDB** Rust & verificati
 
 ## Why This Book Exists
 
-Introductory Rust resources teach language syntax on small CLI tools, while distributed-systems talks discuss **FoundationDB simulation**, **TigerStyle**, **Shuttle**, **Turmoil**, and **Hydro** at a high level. This book bridges the two at the code level—building one production-oriented system (**Mini-FDB**, an Optimistic Concurrency Control transactional KV engine verified by a double-entry ledger) so advanced Rust patterns around async concurrency, error handling, performance, and deterministic fault injection are learned inside real, tested code.
+Introductory Rust resources teach language syntax on small CLI tools, while distributed-systems talks discuss **FoundationDB simulation**, **TigerStyle**, **Shuttle**, **Turmoil**, and **Hydro** at a high level. Inspired by Joe Hellerstein's [*No Room for Bugs*](https://jhellerstein.github.io/blog/no-room-for-bugs/)—raising the floor with stronger type systems (Rust, Hydro) and tightening the screens with concurrency testing and simulation—this book tries those ideas out at the code level on one evolving system (**Mini-FDB**, an Optimistic Concurrency Control transactional KV engine verified by a double-entry ledger). Advanced Rust patterns around async concurrency, error handling, performance, and deterministic fault injection are learned inside real, tested code rather than isolated feature demos.
 
 ## How to Use This Book
 

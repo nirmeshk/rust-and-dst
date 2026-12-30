@@ -4,7 +4,7 @@
 
 Experienced engineers picking up Rust often hit a gap: introductory books teach syntax on small CLI tools, while distributed-systems articles discuss **FoundationDB simulation**, **TigerStyle**, **Shuttle**, **Turmoil**, and **Hydro** at a high level without showing how the code is actually structured, benchmarked, and tested.
 
-This repository is an open, code-level reference book and runnable Cargo lab aimed at closing that gap. We do not write contrived snippets just to showcase niche language features; instead, we write production-oriented Rust for one evolving system (**Mini-FDB**—an Optimistic Concurrency Control transactional KV engine verified by a double-entry ledger). Along the way, advanced Rust concepts—proper error handling, async concurrency, trait design, and performance discipline—appear embedded in real, tested code that we benchmark and exercise with **Shuttle**, **Turmoil**, **Hydro**, simulated disk faults, and `BUGGIFY`.
+This repository is an open, code-level reference book and runnable Cargo lab aimed at closing that gap. Inspired by Joe Hellerstein's [*No Room for Bugs*](https://jhellerstein.github.io/blog/no-room-for-bugs/)—shrinking the space where bugs can live by raising the floor with stronger type systems and tightening the screens with deterministic testing—this repo puts those ideas into practice in one evolving system (**Mini-FDB**, an Optimistic Concurrency Control transactional KV engine verified by a double-entry ledger). We do not write contrived snippets just to showcase niche language features; instead, advanced Rust concepts—error handling, async concurrency, trait design, and performance discipline—appear embedded in production-oriented code that we benchmark and exercise with **Shuttle**, **Turmoil**, **Hydro**, simulated disk faults, and `BUGGIFY`.
 
 ## Approach
 
@@ -14,8 +14,9 @@ This repository is an open, code-level reference book and runnable Cargo lab aim
 
 ## Prerequisites & References
 
-This is a growing list of external references we rely on rather than duplicating foundational material:
+This is a growing list of external references and inspirations we rely on rather than duplicating foundational material:
 
+- [Joe Hellerstein — *No Room for Bugs*](https://jhellerstein.github.io/blog/no-room-for-bugs/) — core motivation for combining stronger compile-time guarantees (Rust, Hydro) with simulation and model checking to leave bugs nowhere to hide.
 - [The Rust Book — Ch. 16 (Fearless Concurrency)](https://doc.rust-lang.org/book/ch16-00-concurrency.html) and [Ch. 17 (Async and Await)](https://doc.rust-lang.org/book/ch17-00-async-await.html) for core concurrency and async fundamentals.
 - [Rust By Practice](https://practice.rs) for standalone Rust syntax drills.
 
