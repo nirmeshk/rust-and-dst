@@ -25,6 +25,8 @@ Every phase from Milestone 2 onward grows one unified Cargo workspace (`lab/`): 
 - [02 — Mini-FDB: Async DI, Error Taxonomy & OCC Basics](./docs/02-mini-fdb-async-di-errors-and-perf.md) *(Milestone 1 reference sheet)*
 - `docs/03-testing-with-shuttle-turmoil-and-hydro.md` *(planned)*
 - `docs/04-tigerbeetle-fdb-dst-playbook-and-code-standard.md` *(planned)*
+- [05 — Shared state vs. message passing](./docs/05-shared-state-vs-message-passing.md)
+- [06 — Stackful vs. stackless coroutines](./docs/06-stackful-vs-stackless.md)
 
 ### Code & Retention
 - [lab/](./lab/) — Cargo workspace (`crates/mini-fdb`)
